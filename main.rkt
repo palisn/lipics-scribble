@@ -21,7 +21,6 @@
                      -#%module-begin)
          (rename-out [--#%module-begin #%module-begin])
          author
-         affil
          abstract
          paragraph paragraph*
          volume-info
@@ -34,7 +33,7 @@
                 (string->bytes/utf-8 #<<FORMAT
 %% Scribble needs these options, so provide before lipics
 \PassOptionsToPackage{usenames,dvipsnames}{color}
-\documentclass[letterpaper,UKenglish]{lipics}
+\documentclass[letterpaper,UKenglish]{lipics-v2021}
 \usepackage{microtype}
 \bibliographystyle{plain}
 
@@ -80,18 +79,13 @@ FORMAT
 
 
 ;; TODO abstract between the two
-(define (author #:affil-no [affil-no "1"] . name)
+(define (author #:inst [inst ""] #:email [email ""] . name)
   (make-paragraph
    (make-style 'pretitle '())
    (make-multiarg-element (make-style "lipicsauthor" '())
-                          (list (decode-content (list affil-no))
-                                (decode-content name)))))
-(define (affil #:affil-no [affil-no "1"] . name)
-  (make-paragraph
-   (make-style 'pretitle '())
-   (make-multiarg-element (make-style "lipicsaffil" '())
-                          (list (decode-content (list affil-no))
-                                (decode-content name)))))
+                          (list (decode-content name)
+                                (decode-content (list inst))
+                                (decode-content (list email))))))
 
 (define (volume-info editors n-editors event volume issue starting-page-no)
   (make-multiarg-element (make-style "volumeinfo" '())

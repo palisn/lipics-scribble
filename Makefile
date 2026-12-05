@@ -1,3 +1,3 @@
 all:
 	scribble --latex example.scrbl
-	pdflatex example.tex
+	pdflatex -interaction=nonstopmode example.tex

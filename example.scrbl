@@ -21,31 +21,18 @@
              #:location (book-location #:publisher "Doubleday")))
 
 @title{Test@note{This is a title footnote}}
-@author[#:affil-no "1"]{Bob Arctor}
-@author[#:affil-no "2"]{Bob Arctor, Jr.}
-@affil[#:affil-no "1"]{ @; the blank lines are significant. yes, that's ugly
-Some University
-
-Some place, Some country
-
-@tt|{bob@some.edu}|}
-
-@affil[#:affil-no "1"]{
-Other University
-
-Other place, Some country
-
-@tt|{bob@other.edu}|}
+@author[#:inst "Some University" #:email "bob@some.edu"]{Bob Arctor}
+@author[#:inst "Other University" #:email "bob@other.edu"]{Bob Arctor, Jr.}
 
 @author-running{B. Arctor and B. Arctor, Jr.}
 @title-running{Still a Test}
 
-@copyright{Bob Arctor and Bob Arctor, Jr.}
-@subject-classification{Dummy classification -- please refer to @url{http://www.acm.org/about/class/ccs98-html}}
-@keywords{Dummy keyword -- please provide 1--5 keywords}
-@doi{10.4230/LIPIcs.xxx.yyy.p}
-@volume-info["Billy Editor and Bill Editors" "2" "Conf title" "1" "1" "1"]
-@event-short-name{AARDVARK '34}
+@; @copyright{Bob Arctor and Bob Arctor, Jr.}
+@; @subject-classification{Dummy classification -- please refer to @url{http://www.acm.org/about/class/ccs98-html}}
+@; @keywords{Dummy keyword -- please provide 1--5 keywords}
+@; @doi{10.4230/LIPIcs.xxx.yyy.p}
+@; @volume-info["Billy Editor and Bill Editors" "2" "Conf title" "1" "1" "1"]
+@; @event-short-name{AARDVARK '34}
 
 @; @abstract{
 @; This is not a real abstract. It just plays one on TV.

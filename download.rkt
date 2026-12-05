@@ -13,12 +13,12 @@
          lipics-logo-path
          download-lipics-files)
 
-(define lipics-url  "http://drops.dagstuhl.de/styles/lipics/lipics-authors.tgz")
-(define lipics-hash "e6e0ad84fcec0382073e5622f73a2c57df1690fc40647bc180f579ba61f06903")
+(define lipics-url "https://submission.dagstuhl.de/styles/download-tag/lipics/v2021.1.3/authors/tgz")
+(define lipics-hash "b3aab06fab848016a954d15cbf0c1caf427c38ca8700c52f9ddd973c4cbacb48")
 
 (define lipics-base-path
   (build-path (find-system-path 'addon-dir) "lipics-style-files"))
-(define lipics-class-path (build-path lipics-base-path "lipics.cls"))
+(define lipics-class-path (build-path lipics-base-path "lipics-v2021.cls"))
 (define lipics-cc-path (build-path lipics-base-path "cc-by.pdf"))
 (define lipics-logo-path (build-path lipics-base-path "lipics-logo-bw.pdf"))
 
@@ -46,5 +46,5 @@
            #:dest lipics-base-path
            #:strip-count 1
            #:filter (λ (path . _)
-                      (regexp-match? #rx"lipics.cls$|cc-by.pdf$|logo-bw.pdf$"
+                      (regexp-match? #rx"lipics-v2021.cls$|cc-by.pdf$|logo-bw.pdf$"
                                      path)))))
